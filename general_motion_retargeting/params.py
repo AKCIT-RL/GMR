@@ -11,6 +11,8 @@ ROBOT_XML_DICT = {
     "unitree_h1_2": ASSET_ROOT / "unitree_h1_2" / "h1_2_handless.xml",
     "booster_t1": ASSET_ROOT / "booster_t1" / "T1_serial.xml",
     "booster_t1_29dof": ASSET_ROOT / "booster_t1_29dof" / "t1_mocap.xml",
+    "booster_t2": ASSET_ROOT / "booster_t2" / "T2_31dof.xml",
+    "booster_t2_23": ASSET_ROOT / "booster_t2" / "T2_23dof.xml",
     "stanford_toddy": ASSET_ROOT / "stanford_toddy" / "toddy_mocap.xml",
     "fourier_n1": ASSET_ROOT / "fourier_n1" / "n1_mocap.xml",
     "engineai_pm01": ASSET_ROOT / "engineai_pm01" / "pm_v2.xml",
@@ -34,6 +36,8 @@ IK_CONFIG_DICT = {
         "unitree_h1_2": IK_CONFIG_ROOT / "smplx_to_h1_2.json",
         "booster_t1": IK_CONFIG_ROOT / "smplx_to_t1.json",
         "booster_t1_29dof": IK_CONFIG_ROOT / "smplx_to_t1_29dof.json",
+        "booster_t2": IK_CONFIG_ROOT / "smplx_to_t2.json",
+        "booster_t2_23": IK_CONFIG_ROOT / "smplx_to_t2.json",
         "stanford_toddy": IK_CONFIG_ROOT / "smplx_to_toddy.json",
         "fourier_n1": IK_CONFIG_ROOT / "smplx_to_n1.json",
         "engineai_pm01": IK_CONFIG_ROOT / "smplx_to_pm01.json",
@@ -54,6 +58,12 @@ IK_CONFIG_DICT = {
         "stanford_toddy": IK_CONFIG_ROOT / "bvh_lafan1_to_toddy.json",
         "engineai_pm01": IK_CONFIG_ROOT / "bvh_lafan1_to_pm01.json",
         "pal_talos": IK_CONFIG_ROOT / "bvh_to_talos.json",
+    },
+    # ACCAD mocap (accad.osu.edu): LAFAN1-like skeleton with LeftToeBase, loaded with format="nokov".
+    # Offsets/scales calibrated from Male2_A1_Stand.bvh (tools/t2_retarget/calibrate_accad_t2.py).
+    "bvh_accad":{
+        "booster_t2": IK_CONFIG_ROOT / "bvh_accad_to_t2.json",
+        "booster_t2_23": IK_CONFIG_ROOT / "bvh_accad_to_t2.json",
     },
     "bvh_nokov":{
         "unitree_g1": IK_CONFIG_ROOT / "bvh_nokov_to_g1.json",
@@ -86,6 +96,8 @@ ROBOT_BASE_DICT = {
     "unitree_h1_2": "pelvis",
     "booster_t1": "Waist",
     "booster_t1_29dof": "Waist",
+    "booster_t2": "waist_yaw_link",
+    "booster_t2_23": "waist_yaw_link",
     "stanford_toddy": "waist_link",
     "fourier_n1": "base_link",
     "engineai_pm01": "LINK_BASE",
@@ -107,6 +119,8 @@ VIEWER_CAM_DISTANCE_DICT = {
     "unitree_h1_2": 3.0,
     "booster_t1": 2.0,
     "booster_t1_29dof": 2.0,
+    "booster_t2": 2.5,
+    "booster_t2_23": 2.5,
     "stanford_toddy": 1.0,
     "fourier_n1": 2.0,
     "engineai_pm01": 2.0,
